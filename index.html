@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Brand | علامتك التجارية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-mid: #1a2f54;
+      --navy-light: #253d6b;
+      --gold: #c9a84c;
+      --gold-light: #e4c76b;
+      --slate: #8a9ab8;
+      --cream: #f7f5f0;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--navy);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    [lang="ar"] body,
+    html[lang="ar"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* ── Language Toggle ── */
+    .lang-toggle {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.5rem;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: rgba(15,31,61,0.92);
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 2rem;
+      padding: 4px;
+      backdrop-filter: blur(10px);
+    }
+    html[dir="rtl"] .lang-toggle { right: auto; left: 1.5rem; }
+
+    .lang-btn {
+      padding: 0.35rem 1rem;
+      border-radius: 1.5rem;
+      border: none;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: all 0.3s ease;
+      background: transparent;
+      color: var(--slate);
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .lang-btn:hover:not(.active) { color: var(--white); }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.1rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15,31,61,0.96);
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      color: var(--slate);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 0.3rem;
+      font-weight: 700 !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(15,31,61,0.88) 0%, rgba(15,31,61,0.6) 60%, rgba(15,31,61,0.82) 100%),
+        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1800&q=80') center/cover no-repeat;
+      z-index: 0;
+    }
+
+    /* Decorative gold line */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      max-width: 860px;
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 0.35rem 1.1rem;
+      border-radius: 2rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.12;
+      margin-bottom: 1.2rem;
+    }
+    html[lang="ar"] .hero-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+    }
+
+    .hero-title span { color: var(--gold); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.22rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 600px;
+      margin: 0 auto 2.4rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    html[lang="ar"] .hero-sub { font-family: 'Cairo', sans-serif; }
+
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.85rem 2.2rem;
+      border-radius: 0.3rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      letter-spacing: 0.04em;
+      border: 2px solid var(--gold);
+    }
+    .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.35); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 0.85rem 2.2rem;
+      border-radius: 0.3rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    /* ── Section Styles ── */
+    section { padding: 6rem 2rem; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    html[lang="ar"] .section-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: #5a6a82;
+      max-width: 580px;
+      line-height: 1.75;
+      margin-top: 0.9rem;
+    }
+    html[lang="ar"] .section-sub { font-family: 'Cairo', sans-serif; }
+
+    .divider {
+      width: 56px; height: 3px;
+      background: var(--gold);
+      margin: 1.1rem 0;
+      border-radius: 2px;
+    }
+    html[dir="rtl"] .divider { margin-right: 0; }
+
+    /* ── About ── */
+    .about-section { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media(max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-img-placeholder {
+      width: 100%;
+      padding-top: 110%;
+      background: linear-gradient(135deg, #e8ecf3 0%, #d0d9e8 100%);
+      border-radius: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=800&q=80') center/cover;
+      opacity: 0.85;
+    }
+    .about-accent {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      width: 160px; height: 160px;
+      border: 3px solid var(--gold);
+      border-radius: 0.4rem;
+      z-index: -1;
+    }
+    html[dir="rtl"] .about-accent { right: auto; left: -20px; }
+
+    .stat-row { display: flex; gap: 2.5rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    html[lang="ar"] .stat-num { font-family: 'Cairo', sans-serif; }
+    .stat-num span { color: var(--gold); }
+    .stat-label { font-size: 0.85rem; color: #7a8898; margin-top: 0.3rem; font-weight: 500; }
+
+    /* ── Gallery ── */
+    .gallery-section { background: var(--cream); }
+    .gallery-inner { max-width: 1200px; margin: 0 auto; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+    @media(max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width: 560px) { .gallery-grid { grid-template-columns: 1fr; } }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.45rem;
+      cursor: pointer;
+      background: #d0d9e8;
+    }
+    .gallery-item:first-child { grid-column: span 2; }
+    @media(max-width: 900px) { .gallery-item:first-child { grid-column: span 1; } }
+
+    .gallery-img {
+      width: 100%;
+      padding-top: 68%;
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-item:first-child .gallery-img { padding-top: 52%; }
+
+    .gallery-img-inner {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover .gallery-img-inner { transform: scale(1.05); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,31,61,0.75) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.4rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-caption {
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    html[lang="ar"] .gallery-caption { font-family: 'Cairo', sans-serif; }
+
+    /* Gallery placeholder images */
+    .gp-1 { background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80') center/cover; }
+    .gp-2 { background: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700&q=80') center/cover; }
+    .gp-3 { background: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=80') center/cover; }
+    .gp-4 { background: url('https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&q=80') center/cover; }
+    .gp-5 { background: url('https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=700&q=80') center/cover; }
+    .gp-6 { background: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=700&q=80') center/cover; }
+
+    /* ── CTA Section ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #0d2445 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -20%;
+      width: 70%; height: 200%;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -50%; right: -20%;
+      width: 70%; height: 200%;
+      background: radial-gradient(circle, rgba(37,61,107,0.6) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-section .section-title { color: var(--white); }
+    .cta-section .section-sub { color: rgba(255,255,255,0.65); margin: 0 auto; }
+
+    .cta-button-wrap {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .cta-main-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 1.05rem 3.2rem;
+      border-radius: 0.35rem;
+      font-weight: 800;
+      font-size: 1.08rem;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    }
+    html[lang="ar"] .cta-main-btn { font-family: 'Cairo', sans-serif; }
+    .cta-main-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(201,168,76,0.45);
+    }
+
+    .cta-form-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.82rem;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+      word-break: break-all;
+      text-align: center;
+    }
+    .cta-form-link:hover { color: var(--gold-light); border-color: var(--gold); }
+    .cta-form-link i { font-size: 0.75rem; flex-shrink: 0; }
+
+    /* ── Contact ── */
+    .contact-section { background: var(--white); }
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    @media(max-width: 768px) { .contact-inner { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+      padding: 1.6rem;
+      border: 1px solid #e8ecf3;
+      border-radius: 0.5rem;
+      transition: box-shadow 0.25s, border-color 0.25s;
+      margin-bottom: 1.2rem;
+    }
+    .contact-card:hover { box-shadow: 0 4px 20px rgba(15,31,61,0.08); border-color: rgba(201,168,76,0.3); }
+
+    .contact-icon {
+      width: 48px; height: 48px;
+      background: rgba(201,168,76,0.12);
+      border-radius: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8a9ab8;
+      margin-bottom: 0.3rem;
+    }
+    .contact-value {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .contact-value:hover { color: var(--gold); }
+
+    .map-placeholder {
+      background: linear-gradient(135deg, #e8ecf3, #d5dceb);
+      border-radius: 0.5rem;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed #c8d2e2;
+      color: #8a9ab8;
+      font-size: 0.9rem;
+      font-weight: 500;
+      gap: 0.5rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      padding: 4rem 2rem 2rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    @media(max-width: 768px) { .footer-top { grid-template-columns: 1fr; gap: 2rem; } }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      margin-top: 0.9rem;
+      max-width: 280px;
+    }
+    html[lang="ar"] .footer-brand p { font-family: 'Cairo', sans-serif; }
+
+    .footer-heading {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 0.7rem; }
+    .footer-links a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+    html[lang="ar"] .footer-links a { font-family: 'Cairo', sans-serif; }
+
+    .social-row {
+      display: flex;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-btn {
+      width: 40px; height: 40px;
+      border-radius: 0.35rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.25s;
+    }
+    .social-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      font-size: 0.82rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    html[lang="ar"] .footer-bottom { font-family: 'Cairo', sans-serif; }
+
+    /* ── Language visibility ── */
+    .en-content { display: block; }
+    .ar-content { display: none; }
+    html[lang="ar"] .en-content { display: none; }
+    html[lang="ar"] .ar-content { display: block; }
+    html[lang="ar"] .ar-inline { display: inline; }
+    html[lang="ar"] .en-inline { display: none; }
+    .ar-inline { display: none; }
+    .en-inline { display: inline; }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Nav Mobile ── */
+    @media(max-width: 768px) {
+      .nav-links { display: none; }
+      nav { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Language Toggle -->
+  <div class="lang-toggle" role="group" aria-label="Language selector">
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" id="btn-ar" onclick="setLang('ar')">عر</button>
+  </div>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav>
+    <div class="nav-logo">
+      <span class="en-inline">Your<span style="color:var(--gold)">Brand</span></span>
+      <span class="ar-inline" style="font-family:'Cairo',sans-serif;">علامتك<span style="color:var(--gold)"> التجارية</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#about" class="en-inline">About</a>
+      <a href="#about" class="ar-inline" style="font-family:'Cairo',sans-serif;">من نحن</a>
+
+      <a href="#gallery" class="en-inline">Gallery</a>
+      <a href="#gallery" class="ar-inline" style="font-family:'Cairo',sans-serif;">المعرض</a>
+
+      <a href="#contact" class="en-inline">Contact</a>
+      <a href="#contact" class="ar-inline" style="font-family:'Cairo',sans-serif;">اتصل بنا</a>
+
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform?usp=publish-editor"
+         target="_blank" class="nav-cta en-inline">Sign Up</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform?usp=publish-editor"
+         target="_blank" class="nav-cta ar-inline" style="font-family:'Cairo',sans-serif;">سجل الآن</a>
+    </div>
+  </nav>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+
+      <!-- EN -->
+      <div class="en-content">
+        <span class="hero-eyebrow">Welcome to Your Brand</span>
+        <h1 class="hero-title">Your Powerful<br><span>Headline Goes Here</span></h1>
+        <p class="hero-sub">Replace this with your compelling subtext. Describe your value proposition clearly and concisely to captivate your audience from the very first glance.</p>
+        <div class="hero-buttons">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform?usp=publish-editor" target="_blank" class="btn-primary">Sign Up Now</a>
+          <a href="#about" class="btn-secondary">Learn More</a>
+        </div>
+      </div>
+
+      <!-- AR -->
+      <div class="ar-content" style="font-family:'Cairo',sans-serif;">
+        <span class="hero-eyebrow">مرحباً بك في علامتك التجارية</span>
+        <h1 class="hero-title">عنوانك الرئيسي<br><span>القوي هنا</span></h1>
+        <p class="hero-sub">ضع هنا نصاً جذاباً يصف قيمتك ورسالتك. اجعل الزائر يفهم ما تقدمه من أول لحظة بأسلوب واضح ومقنع.</p>
+        <div class="hero-buttons">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform?usp=publish-editor" target="_blank" class="btn-primary">سجل الآن</a>
+          <a href="#about" class="btn-secondary">اعرف المزيد</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ ABOUT ══════════ -->
+  <section class="about-section" id="about">
+    <div class="about-grid">
+
+      <div class="about-image-wrap reveal">
+        <div class="about-img-placeholder"></div>
+        <div class="about-accent"></div>
+      </div>
+
+      <div class="reveal">
+        <!-- EN -->
+        <div class="en-content">
+          <p class="section-label">Who We Are</p>
+          <h2 class="section-title">Building Excellence,<br>Delivering Results</h2>
+          <div class="divider"></div>
+          <p class="section-sub">We are a forward-thinking organization committed to delivering top-tier solutions. With decades of combined experience, our team turns ambitious visions into measurable outcomes.</p>
+          <p class="section-sub" style="margin-top:0.8rem;">Our approach blends innovation with reliability — because great work is built on trust.</p>
+          <div class="stat-row">
+            <div class="stat-item">
+              <div class="stat-num">10<span>+</span></div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">500<span>+</span></div>
+              <div class="stat-label">Clients Served</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">98<span>%</span></div>
+              <div class="stat-label">Satisfaction Rate</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AR -->
+        <div class="ar-content" style="font-family:'Cairo',sans-serif;">
+          <p class="section-label">من نحن</p>
+          <h2 class="section-title">نبني التميز<br>ونحقق النتائج</h2>
+          <div class="divider"></div>
+          <p class="section-sub">نحن مؤسسة رائدة ملتزمة بتقديم حلول عالية الجودة. بفضل خبرة واسعة، يحول فريقنا الرؤى الطموحة إلى نتائج ملموسة.</p>
+          <p class="section-sub" style="margin-top:0.8rem;">نجمع بين الابتكار والموثوقية — لأن العمل الجيد يُبنى على الثقة.</p>
+          <div class="stat-row">
+            <div class="stat-item">
+              <div class="stat-num">+<span>10</span></div>
+              <div class="stat-label">سنوات خبرة</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">+<span>500</span></div>
+              <div class="stat-label">عميل راضٍ</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">%<span>98</span></div>
+              <div class="stat-label">معدل الرضا</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ GALLERY ══════════ -->
+  <section class="gallery-section" id="gallery">
+    <div class="gallery-inner">
+      <div class="reveal" style="text-align:center;">
+        <div class="en-content">
+          <p class="section-label">Our Work</p>
+          <h2 class="section-title">A Glimpse of What We Do</h2>
+          <div class="divider" style="margin:1rem auto;"></div>
+          <p class="section-sub" style="margin:0 auto;">Replace these placeholders with your own photos. Each image tells part of your story.</p>
+        </div>
+        <div class="ar-content" style="font-family:'Cairo',sans-serif;">
+          <p class="section-label">أعمالنا</p>
+          <h2 class="section-title">لمحة عما نقدمه</h2>
+          <div class="divider" style="margin:1rem auto;"></div>
+          <p class="section-sub" style="margin:0 auto;">استبدل هذه الصور بصورك الخاصة. كل صورة تحكي جزءاً من قصتك.</p>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal">
+          <div class="gallery-img">
+            <div class="gallery-img-inner gp-1"></div>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption en-inline">Featured Project — Replace with your photo</span>
+            <span class="gallery-caption ar-inline" style="font-family:'Cairo',sans-serif;">المشروع المميز — استبدل بصورتك</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal">
+          <div class="gallery-img">
+            <div class="gallery-img-inner gp-2"></div>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption en-inline">Project Two</span>
+            <span class="gallery-caption ar-inline" style="font-family:'Cairo',sans-serif;">المشروع الثاني</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal">
+          <div class="gallery-img">
+            <div class="gallery-img-inner gp-3"></div>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption en-inline">Project Three</span>
+            <span class="gallery-caption ar-inline" style="font-family:'Cairo',sans-serif;">المشروع الثالث</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal">
+          <div class="gallery-img">
+            <div class="gallery-img-inner gp-4"></div>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption en-inline">Project Four</span>
+            <span class="gallery-caption ar-inline" style="font-family:'Cairo',sans-serif;">المشروع الرابع</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal">
+          <div class="gallery-img">
+            <div class="gallery-img-inner gp-5"></div>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption en-inline">Project Five</span>
+            <span class="gallery-caption ar-inline" style="font-family:'Cairo',sans-serif;">المشروع الخامس</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal">
+          <div class="gallery-img">
+            <div class="gallery-img-inner gp-6"></div>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-caption en-inline">Project Six</span>
+            <span class="gallery-caption ar-inline" style="font-family:'Cairo',sans-serif;">المشروع السادس</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CTA ══════════ -->
+  <section class="cta-section" id="signup">
+    <div class="cta-inner reveal">
+
+      <div class="en-content">
+        <p class="section-label" style="color:var(--gold);">Take the Next Step</p>
+        <h2 class="section-title" style="color:#fff;">Ready to Get Started?</h2>
+        <div class="divider" style="margin:1rem auto; background:var(--gold);"></div>
+        <p class="section-sub" style="color:rgba(255,255,255,0.65); margin:0 auto;">Join hundreds of others who have already taken the leap. Sign up today and unlock your potential with us.</p>
+        <div class="cta-button-wrap">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform?usp=publish-editor"
+             target="_blank" class="cta-main-btn">
+            Sign Up / سجل الآن
+          </a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform?usp=publish-editor"
+             target="_blank" class="cta-form-link">
+            <i class="fas fa-external-link-alt"></i>
+            https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform
+          </a>
+        </div>
+      </div>
+
+      <div class="ar-content" style="font-family:'Cairo',sans-serif;">
+        <p class="section-label" style="color:var(--gold);">الخطوة التالية</p>
+        <h2 class="section-title" style="color:#fff;">هل أنت مستعد للبدء؟</h2>
+        <div class="divider" style="margin:1rem auto; background:var(--gold);"></div>
+        <p class="section-sub" style="color:rgba(255,255,255,0.65); margin:0 auto;">انضم إلى مئات الأشخاص الذين خطوا الخطوة بالفعل. سجل اليوم وأطلق إمكاناتك معنا.</p>
+        <div class="cta-button-wrap">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform?usp=publish-editor"
+             target="_blank" class="cta-main-btn">
+            سجل الآن / Sign Up
+          </a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform?usp=publish-editor"
+             target="_blank" class="cta-form-link">
+            <i class="fas fa-external-link-alt"></i>
+            https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ CONTACT ══════════ -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="reveal">
+        <div class="en-content">
+          <p class="section-label">Get in Touch</p>
+          <h2 class="section-title">We'd Love to<br>Hear from You</h2>
+          <div class="divider"></div>
+          <p class="section-sub">Have questions? Our team is ready to assist you. Reach out via phone or fill in the form above.</p>
+        </div>
+        <div class="ar-content" style="font-family:'Cairo',sans-serif;">
+          <p class="section-label">تواصل معنا</p>
+          <h2 class="section-title">يسعدنا<br>سماعك</h2>
+          <div class="divider"></div>
+          <p class="section-sub">هل لديك أسئلة؟ فريقنا مستعد لمساعدتك. تواصل معنا عبر الهاتف أو عبر النموذج أعلاه.</p>
+        </div>
+
+        <div style="margin-top:2.5rem;">
+          <div class="contact-card">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="contact-label en-inline">Phone</div>
+              <div class="contact-label ar-inline" style="font-family:'Cairo',sans-serif;">الهاتف</div>
+              <a href="tel:+972599254422" class="contact-value" style="display:block;">+972 599 254 422</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-label en-inline">Email</div>
+              <div class="contact-label ar-inline" style="font-family:'Cairo',sans-serif;">البريد الإلكتروني</div>
+              <a href="mailto:info@yourbrand.com" class="contact-value" style="display:block;">info@yourbrand.com</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-label en-inline">Location</div>
+              <div class="contact-label ar-inline" style="font-family:'Cairo',sans-serif;">الموقع</div>
+              <span class="contact-value en-inline" style="display:inline-block;">Your City, Your Country</span>
+              <span class="contact-value ar-inline" style="font-family:'Cairo',sans-serif; display:none;">مدينتك، بلدك</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="map-placeholder">
+          <i class="fas fa-map-marked-alt" style="font-size:1.8rem; color:#a0aec0;"></i>
+          <div>
+            <div class="en-inline" style="display:inline;">Map / Embed Goes Here</div>
+            <div class="ar-inline" style="font-family:'Cairo',sans-serif;">ضع الخريطة هنا</div>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem; padding:1.8rem; background:var(--cream); border-radius:0.5rem; border:1px solid #e8ecf3;">
+          <p style="font-size:0.82rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;" class="en-inline">Quick Sign-Up</p>
+          <p style="font-size:0.82rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; font-family:'Cairo',sans-serif;" class="ar-inline">التسجيل السريع</p>
+
+          <p style="font-size:0.88rem; color:#5a6a82; margin-bottom:1.2rem;" class="en-inline">Use the form below to register directly.</p>
+          <p style="font-size:0.88rem; color:#5a6a82; margin-bottom:1.2rem; font-family:'Cairo',sans-serif;" class="ar-inline">استخدم النموذج أدناه للتسجيل مباشرة.</p>
+
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform?usp=publish-editor"
+             target="_blank"
+             style="display:flex; align-items:center; gap:0.7rem; background:var(--navy); color:#fff; padding:1rem 1.4rem; border-radius:0.35rem; text-decoration:none; font-size:0.9rem; font-weight:600; transition:all 0.25s;"
+             onmouseover="this.style.background='var(--navy-light)'"
+             onmouseout="this.style.background='var(--navy)'">
+            <i class="fas fa-file-alt" style="color:var(--gold);"></i>
+            <span class="en-inline">Open Registration Form</span>
+            <span class="ar-inline" style="font-family:'Cairo',sans-serif;">افتح نموذج التسجيل</span>
+            <i class="fas fa-external-link-alt" style="margin-inline-start:auto; font-size:0.75rem; opacity:0.5;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <span class="en-inline">Your<span style="color:var(--gold)">Brand</span></span>
+            <span class="ar-inline" style="font-family:'Cairo',sans-serif;">علامتك<span style="color:var(--gold)"> التجارية</span></span>
+          </div>
+          <p class="en-inline" style="display:block;">Your short brand description goes here. A sentence or two about your mission and what you stand for.</p>
+          <p class="ar-inline" style="display:none; font-family:'Cairo',sans-serif; color:rgba(255,255,255,0.6); font-size:0.9rem; line-height:1.75; margin-top:0.9rem; max-width:280px;">ضع هنا وصفاً موجزاً لعلامتك التجارية ورسالتك وما تمثله.</p>
+          <div class="social-row" style="margin-top:1.5rem;">
+            <a href="#" class="social-btn" aria-label="Facebook" title="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-btn" aria-label="Instagram" title="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading en-inline">Quick Links</h4>
+          <h4 class="footer-heading ar-inline" style="font-family:'Cairo',sans-serif;">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#home"><span class="en-inline">Home</span><span class="ar-inline" style="font-family:'Cairo',sans-serif;">الرئيسية</span></a></li>
+            <li><a href="#about"><span class="en-inline">About Us</span><span class="ar-inline" style="font-family:'Cairo',sans-serif;">من نحن</span></a></li>
+            <li><a href="#gallery"><span class="en-inline">Gallery</span><span class="ar-inline" style="font-family:'Cairo',sans-serif;">المعرض</span></a></li>
+            <li><a href="#signup"><span class="en-inline">Sign Up</span><span class="ar-inline" style="font-family:'Cairo',sans-serif;">سجل الآن</span></a></li>
+            <li><a href="#contact"><span class="en-inline">Contact</span><span class="ar-inline" style="font-family:'Cairo',sans-serif;">اتصل بنا</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading en-inline">Contact</h4>
+          <h4 class="footer-heading ar-inline" style="font-family:'Cairo',sans-serif;">تواصل معنا</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="tel:+972599254422">
+                <i class="fas fa-phone" style="width:16px; color:var(--gold); margin-inline-end:0.4rem;"></i>
+                +972 599 254 422
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@yourbrand.com">
+                <i class="fas fa-envelope" style="width:16px; color:var(--gold); margin-inline-end:0.4rem;"></i>
+                info@yourbrand.com
+              </a>
+            </li>
+            <li style="margin-top:1.2rem;">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfyMsdK35iM2OPBFVihix4k0jUX1-3CHq-qXh7VNDAq0Fo68A/viewform?usp=publish-editor" target="_blank"
+                 style="display:inline-flex; align-items:center; gap:0.4rem; color:var(--gold); font-size:0.85rem; text-decoration:none; font-weight:600;">
+                <i class="fas fa-file-alt"></i>
+                <span class="en-inline">Registration Form</span>
+                <span class="ar-inline" style="font-family:'Cairo',sans-serif;">نموذج التسجيل</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span class="en-inline">© 2025 YourBrand. All rights reserved.</span>
+        <span class="ar-inline" style="font-family:'Cairo',sans-serif;">© 2025 علامتك التجارية. جميع الحقوق محفوظة.</span>
+        <span class="en-inline">Designed with care.</span>
+        <span class="ar-inline" style="font-family:'Cairo',sans-serif;">صُمِّم بعناية.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Language Switcher ──
+    function setLang(lang) {
+      const html = document.getElementById('html-root');
+      html.setAttribute('lang', lang);
+      html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+
+      // Show/hide AR inline spans
+      document.querySelectorAll('.ar-inline').forEach(el => {
+        el.style.display = lang === 'ar' ? 'inline' : 'none';
+      });
+      document.querySelectorAll('.en-inline').forEach(el => {
+        el.style.display = lang === 'en' ? 'inline' : 'none';
+      });
+
+      // Show/hide block-level content
+      document.querySelectorAll('.ar-content').forEach(el => {
+        el.style.display = lang === 'ar' ? 'block' : 'none';
+      });
+      document.querySelectorAll('.en-content').forEach(el => {
+        el.style.display = lang === 'en' ? 'block' : 'none';
+      });
+
+      // Persist
+      localStorage.setItem('preferred-lang', lang);
+    }
+
+    // ── Scroll Reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Init ──
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('preferred-lang') || 'en';
+      setLang(saved);
+    });
+  </script>
+
+</body>
+</html>
